@@ -1,0 +1,21 @@
+# Core preprocessing
+opencv-python>=4.8.0
+numpy>=1.24.0
+PyYAML>=6.0
+Pillow>=10.0.0
+
+# Kart köşesi tespiti (localization)
+docaligner-docsaid>=0.1.0
+# libjpeg-turbo 3.x .so dosyası libs/libturbojpeg.so.0 altında proje içinde bulunur
+
+# Giyoş Siamese modeli (eğitim + skorlama)
+torch>=2.0.0
+torchvision>=0.15.0
+pytorch-metric-learning>=2.0.0
+scikit-learn>=1.3.0
+
+# Mikro yazı VLM (Hugging Face inference API)
+requests>=2.31.0
+
+# Debug / görselleştirme
+matplotlib>=3.7.0

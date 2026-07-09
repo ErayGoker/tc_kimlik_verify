@@ -1,0 +1,53 @@
+# <ÜLKE> Kimlik Kartı ROI Layout — ŞABLON
+# ─────────────────────────────────────────
+# Yeni bir ülke eklemek için:
+#   1. Bu dosyayı kopyala:  configs/layouts/<ülke>.yaml
+#      (klasör adıyla birebir aynı olmalı — örn. data/raw/svk/ → configs/layouts/svk.yaml)
+#   2. O ülkeden bir görüntüyü rectify et (rectified görüntüyü almak için):
+#        python scripts/run_pipeline.py data/raw/<ülke>/örnek.jpg --debug
+#      → data/interim/örnek_2_rectified.jpg oluşur
+#   3. ROI'yi ölç:
+#        python scripts/measure_roi.py data/interim/örnek_2_rectified.jpg
+#      → ekrana basılan x/y/w/h değerlerini aşağıdaki guilloche altına yapıştır
+#   4. Tüm klasörü işle:
+#        python scripts/run_pipeline.py data/raw/<ülke>/
+
+# Rectify edilmiş kart boyutu (çoğu kimlik ID-1: 85.6 x 53.98 mm → oran ~1.585)
+card:
+  width_px: 1012
+  height_px: 638
+
+regions:
+  guilloche:
+    # Giyoş bölgesi — rectify edilmiş kart üzerinde ölçülür.
+    # measure_roi.py çıktısını buraya yapıştır.
+    x: 0
+    y: 0
+    w: 0
+    h: 0
+    note: "TODO — measure_roi.py ile ölç"
+
+  hologram:
+    x: 0
+    y: 0
+    w: 0
+    h: 0
+    note: "TODO — Aşama 2"
+
+  microprint:
+    x: 0
+    y: 0
+    w: 0
+    h: 0
+    note: "TODO — Aşama 2"
+
+  ovi:
+    x: 0
+    y: 0
+    w: 0
+    h: 0
+    note: "TODO — Aşama 2"
+
+quality:
+  min_laplacian_variance: 80.0
+  min_card_width_px: 250

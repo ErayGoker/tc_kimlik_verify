@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Sanal ortam
+.venv/
+venv/
+env/
+
+# Büyük / gizli veri ve çıktılar (repo dışı)
+data/
+models/
+libs/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store

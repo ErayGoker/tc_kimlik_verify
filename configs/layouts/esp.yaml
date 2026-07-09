@@ -1,0 +1,36 @@
+# ESP (İspanya) Kimlik Kartı ROI Layout
+# data/raw/esp/ altındaki görüntüler için otomatik seçilir.
+# ROI'yi ölçmek için: scripts/measure_roi.py (rectify edilmiş görüntü üzerinde)
+card:
+  width_px: 1012
+  height_px: 638
+
+regions:
+  guilloche:
+    x: 440
+    y: 190
+    w: 280
+    h: 360
+    note: "Merkez çapraz mavi giyoş çizgileri (rectified 1012x638)"
+  hologram:
+    x: 0
+    y: 0
+    w: 0
+    h: 0
+    note: "TODO — Aşama 2"
+  microprint:
+    x: 0
+    y: 0
+    w: 0
+    h: 0
+    note: "TODO — Aşama 2"
+  ovi:
+    x: 0
+    y: 0
+    w: 0
+    h: 0
+    note: "TODO — Aşama 2"
+
+quality:
+  min_laplacian_variance: 80.0
+  min_card_width_px: 250

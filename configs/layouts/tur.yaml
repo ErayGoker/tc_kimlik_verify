@@ -1,0 +1,57 @@
+# TUR (Türkiye) Kimlik Kartı ROI Layout
+# ─────────────────────────────────────────
+# data/raw/tur/ altındaki görüntüler için otomatik seçilir.
+card:
+  width_px: 1012
+  height_px: 638
+
+regions:
+  guilloche:
+    # Sol-üst bölge: lale motifi altındaki ince dalga/spiral çizgiler
+    x: 15
+    y: 60
+    w: 220
+    h: 160
+    note: "Sol-üst (lale motifi altı) — en net giyoş sinyal bölgesi"
+
+  hologram:
+    # Ön yüz sağ: kinegram hilal (ay) + yıldız bölgesi.
+    # Kroma-tutarsızlık heatmap'i bu alanda yoğunlaşıyor (Şahinaslan 2024 hilal motifi).
+    # Video ile kullan: scripts/score_hologram.py --region hologram
+    x: 620
+    y: 120
+    w: 340
+    h: 240
+    side: front
+    quality_gate: false
+    normalize: false
+    note: "Ön yüz sağ — kinegram hilal/yıldız (hologram baseline ROI)"
+
+  microprint:
+    # Mikro yazı — ARKA YÜZDE (çip altı / MRZ üstü ince şerit).
+    # Kullanırken arka yüz görüntüsü ver: --region microprint
+    x: 9
+    y: 357
+    w: 161
+    h: 30
+    side: back
+    quality_gate: false   # Laplacian microprint'te yanıltıcı (fotokopi lekesi > gerçek harf)
+    normalize: false      # gri+CLAHE+kare resize minik metni bozar → ham crop çıkar (VLM'e)
+    note: "Arka yüz — çip altı / MRZ üstü mikro yazı şeridi"
+
+  ovi:
+    # Optik Değişken Mürekkep — ARKA YÜZ sağ üst, barkod sağındaki bayrak+halka motifi.
+    # Açıya göre renk değiştirir (yeşil ↔ bakır/kırmızı). Flaşlı video ile ölç:
+    # scripts/score_ovi.py --region ovi (V parlaklık aralığı metriği).
+    x: 837
+    y: 62
+    w: 94
+    h: 60
+    side: back
+    quality_gate: false
+    normalize: false
+    note: "Arka yüz sağ üst — OVI bayrak/halka motifi (renk-kayması ROI)"
+
+quality:
+  min_laplacian_variance: 80.0
+  min_card_width_px: 250
