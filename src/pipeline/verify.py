@@ -225,18 +225,17 @@ def _score_ovi_video(
     genuine_th: float,
     frame_stride: int,
 ) -> FeatureResult:
-    """OVI via center-band saturation over the back video."""
+    """OVI via temporal hue-shift of the center band over the back video."""
     if video_path is None:
         return FeatureResult("OVI", "no_input", "n/a", detail="Arka video verilmedi")
     res = ovi_score.score_video(
         video_path, layout, region="ovi",
         frame_stride=frame_stride, genuine_th=genuine_th,
     )
-    if res.n_frames_used == 0:
-        return FeatureResult("OVI", "no_detect", detail="Kart/ROI hiçbir karede bulunamadı")
     return FeatureResult(
         "OVI", "ok", res.verdict, res.score,
-        f"OVI renklilik(doygunluk)={res.score:.1f} (eşik={genuine_th:.0f}, {res.n_frames_used} net kare) — {video_path.name}",
+        f"OVI hue-kayması={res.score:.1f}° (eşik={genuine_th:.0f}, sat={res.sat_mean:.0f}, "
+        f"{res.n_frames_used} renkli kare) — {video_path.name}",
     )
 
 
@@ -254,7 +253,7 @@ def verify_document(
     microprint_reference_path: str = "configs/references/microprint_tur.png",
     run_microprint_vlm: bool = True,
     hologram_genuine_th: float = 0.15,
-    ovi_genuine_th: float = 20.0,
+    ovi_genuine_th: float = 6.0,
     debug_dir: str | Path | None = None,
 ) -> VerificationReport:
     """Verify a document from explicit front/back photo + front/back video paths."""

@@ -22,12 +22,11 @@ def _debug_plot(video: Path, res, out_dir: Path) -> None:
         return
     out_dir.mkdir(parents=True, exist_ok=True)
     plt.figure(figsize=(8, 3))
-    plt.plot(res.per_frame_sat, label="orta-bant doygunluk")
-    plt.axhline(res.score, color="r", ls="--", label=f"ort={res.score:.1f}")
-    plt.xlabel("kare"); plt.ylabel("doygunluk (S)"); plt.legend()
-    plt.title(f"{video.stem} — {res.verdict} (sat_mean={res.score:.1f})")
+    plt.plot(res.per_frame_hue, ".", label="kare hue (derece)")
+    plt.xlabel("kare"); plt.ylabel("baskın hue (°)"); plt.legend()
+    plt.title(f"{video.stem} — {res.verdict} (hue_std={res.score:.1f}°, sat={res.sat_mean:.0f})")
     plt.tight_layout()
-    plt.savefig(str(out_dir / f"{video.stem}_ovi_sat.png"), dpi=110)
+    plt.savefig(str(out_dir / f"{video.stem}_ovi_hue.png"), dpi=110)
     plt.close()
 
 
@@ -41,7 +40,8 @@ def _parse_args() -> argparse.Namespace:
     p.add_argument("--layout", default=None)
     p.add_argument("--layouts-dir", default="configs/layouts")
     p.add_argument("--stride", type=int, default=2)
-    p.add_argument("--genuine-th", type=float, default=20.0, help="ortalama doygunluk eşiği (gerçek≈31 / sahte≈9)")
+    p.add_argument("--genuine-th", type=float, default=6.0,
+                   help="hue kayması eşiği° (gerçek≥~8 / ekran≈3 / baskı=renk yok)")
     p.add_argument("--debug-dir", default="data/interim/ovi")
     return p.parse_args()
 
@@ -65,8 +65,8 @@ def main() -> None:
         res = score_video(video, layout, region=region,
                           frame_stride=args.stride, genuine_th=args.genuine_th)
         _debug_plot(video, res, Path(args.debug_dir))
-        print(f"{video.stem:20s} | doygunluk(sat_mean)={res.score:6.1f} "
-              f"| {res.verdict.upper():9s} | {res.n_frames_used} net kare")
+        print(f"{video.stem:20s} | hue_kaymasi={res.score:5.1f}° (sat={res.sat_mean:4.0f}) "
+              f"| {res.verdict.upper():9s} | {res.n_frames_used} renkli kare")
 
 
 if __name__ == "__main__":

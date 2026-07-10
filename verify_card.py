@@ -24,7 +24,7 @@ def _parse_args() -> argparse.Namespace:
     p.add_argument("--guilloche-th", type=float, default=0.55)
     p.add_argument("--microprint-reference", default="configs/references/microprint_tur.png")
     p.add_argument("--hologram-th", type=float, default=0.15)
-    p.add_argument("--ovi-th", type=float, default=20.0)
+    p.add_argument("--ovi-th", type=float, default=6.0)
     p.add_argument("--debug-dir", default=None,
                    help="Kesilen giyoş/mikro yazı crop'larını buraya kaydet "
                         "(varsayılan: data/interim/<name>)")
